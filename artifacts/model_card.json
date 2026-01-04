@@ -1,0 +1,54 @@
+{
+  "model_name": "Ames Housing - Nested CV Production Artifact",
+  "created_at_utc": "2026-01-04T13:00:24.453021+00:00",
+  "task": "Regression with log1p target transform",
+  "primary_metric": "RMSLE",
+  "nested_cv": {
+    "outer_mean_rmsle": 0.3536649608261237,
+    "outer_std_rmsle": 0.01632011118115601,
+    "outer_scores": [
+      0.32561914540173303,
+      0.35975135125937485,
+      0.36522088142883524,
+      0.36406846521455166
+    ]
+  },
+  "final_training": {
+    "final_tuning_cv_rmsle": 0.34863809204548357,
+    "final_params": {
+      "model_type": "LGBM",
+      "pca_var": 0.9315196869812798,
+      "loo_smooth": 1.000438925912512,
+      "rare_min_freq": 0.012461021276357868,
+      "n_estimators": 1800,
+      "learning_rate": 0.0461231451817707,
+      "lgb_num_leaves": 69,
+      "lgb_min_child_samples": 11,
+      "lgb_subsample": 0.9017831027530719,
+      "lgb_colsample": 0.999379109123246,
+      "lgb_reg_lambda": 0.24363029845380432
+    },
+    "final_best_iter": 39,
+    "note": "Final model refit on full data with ES-derived best iteration."
+  },
+  "leakage_controls": [
+    "Outer test fold never used in tuning.",
+    "All preprocessing + LOO encoding fitted only on training partitions inside CV.",
+    "Early stopping uses validation split from training only (never outer test)."
+  ],
+  "data_summary": {
+    "source": "OpenML: house_prices (Ames Housing)",
+    "n_rows": 1460,
+    "n_features": 80,
+    "n_numeric": 37,
+    "n_categorical": 43
+  },
+  "environment": {
+    "python": "3.12.4",
+    "numpy": "2.4.0",
+    "pandas": "2.3.3",
+    "optuna": "4.6.0",
+    "xgboost": "3.1.2",
+    "lightgbm": "4.6.0"
+  }
+}
